@@ -111,6 +111,14 @@ class ProtocolHandlers:
             },
         )
 
+    async def process_talkback_settings(self: "UnifiCamBase", msg: "AVClientRequest") -> "AVClientResponse":
+        payload = dict(msg.get("payload") or {})
+        payload.setdefault("bindAddr", "0.0.0.0")
+        payload.setdefault("bindPort", 7004)
+        payload.setdefault("enableSpeaker", True)
+        payload.setdefault("quality", 100)
+        return self.gen_response("ChangeTalkbackSettings", msg["messageId"], payload)
+
     async def process_sound_led_settings(
         self: "UnifiCamBase", msg: "AVClientRequest"
     ) -> "AVClientResponse":
@@ -391,7 +399,7 @@ class ProtocolHandlers:
                     "quality": 0,
                     "sampleRate": 11025,
                     "type": "aac",
-                    "volume": 0,
+                    "volume": 100,
                 },
                 "firmwarePath": "/lib/firmware/",
                 "video": {

@@ -491,6 +491,7 @@ class UnifiCamBase(
             "ChangeOsdSettings": self.process_osd_settings,
             "NetworkStatus": self.process_network_status,
             "ChangeSoundLedSettings": self.process_sound_led_settings,
+            "ChangeTalkbackSettings": self.process_talkback_settings,
             "ChangeIspSettings": self.process_change_isp_settings,
             "ChangeAnalyticsSettings": self.process_analytics_settings,
             "GetRequest": self.process_snapshot_request,
@@ -506,7 +507,6 @@ class UnifiCamBase(
             "AnalyticsTest",
             "UpdateUsernamePassword",
             "ChangeAudioEventsSettings",
-            "ChangeTalkbackSettings",
             "SmartMotionTest",
             "ChangeClarityZones",
         }
