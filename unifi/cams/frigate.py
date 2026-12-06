@@ -148,6 +148,7 @@ class FrigateCam(FrigateEventHandlerMixin, RTSPCam):
             **flags,
             **{
                 "mic": True,
+                "speaker": True,
                 "smartDetect": ["person", "vehicle", "animal", "package"],
             },
         }
